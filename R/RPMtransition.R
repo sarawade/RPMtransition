@@ -440,11 +440,22 @@ RPMtransition <- function(
       if (LL!=nn){
         parameter <- NA
         message <- "analytic result unavailable for this setting"
-      }
-      if (model == "DP") {
+      } else if (model == "DP") {
         
         parameter <- .phase_vi_dp(
           n = nn,
+          a = a,
+          b = b,
+          asymptotic = asymptotic
+        )
+        
+        parameter_name <- "alpha"
+        
+      } else if (model == "PY") {
+        
+        parameter <- .phase_vi_py(
+          n = nn,
+          sigma = sigma,
           a = a,
           b = b,
           asymptotic = asymptotic

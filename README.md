@@ -14,6 +14,9 @@ under several loss functions.
 
 The package has one user-facing function, `RPMtransition()`.
 
+The phase transition values can be used to specify hyperparameters of
+the models.
+
 ## Installation
 
 Install the development version from GitHub:
